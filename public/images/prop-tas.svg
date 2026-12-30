@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="bagBody" x1="80" y1="140" x2="320" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7C4D3"/>
+      <stop offset="48%" stop-color="#E89CB2"/>
+      <stop offset="100%" stop-color="#D47490"/>
+    </linearGradient>
+    <linearGradient id="bagShine" x1="110" y1="150" x2="210" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#C9CDD4"/>
+      <stop offset="55%" stop-color="#6B7280"/>
+      <stop offset="80%" stop-color="#F1F3F6"/>
+      <stop offset="100%" stop-color="#8A919C"/>
+    </linearGradient>
+    <linearGradient id="handleGrad" x1="140" y1="60" x2="260" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5BACB"/>
+      <stop offset="50%" stop-color="#E0849E"/>
+      <stop offset="100%" stop-color="#C46883"/>
+    </linearGradient>
+    <filter id="softShadow" x="30" y="280" width="340" height="80" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <!-- Soft floor shadow -->
+  <ellipse cx="200" cy="330" rx="126" ry="18" fill="#18181B" fill-opacity="0.12" filter="url(#softShadow)"/>
+
+  <!-- Back handle -->
+  <path d="M132 158 C132 68, 268 68, 268 158" stroke="#C46883" stroke-width="20" stroke-linecap="round"/>
+  <!-- Front handle -->
+  <path d="M126 160 C126 62, 274 62, 274 160" stroke="url(#handleGrad)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M136 142 C142 78, 258 78, 264 142" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Main puffy bag body -->
+  <path d="M62 248 C62 178, 92 148, 200 148 C308 148, 338 178, 338 248 C338 302, 304 322, 200 322 C96 322, 62 302, 62 248 Z" fill="url(#bagBody)" stroke="#B85C77" stroke-width="2.5"/>
+
+  <!-- Quilted panel lines -->
+  <path d="M98 186 Q200 208 302 186" stroke="#B85C77" stroke-opacity="0.35" stroke-width="2" fill="none"/>
+  <path d="M128 155 C118 210, 118 272, 132 316" stroke="#B85C77" stroke-opacity="0.28" stroke-width="2" fill="none"/>
+  <path d="M272 155 C282 210, 282 272, 268 316" stroke="#B85C77" stroke-opacity="0.28" stroke-width="2" fill="none"/>
+
+  <!-- Gloss highlight -->
+  <path d="M88 232 C88 184, 120 162, 198 162 C226 162, 250 166, 264 176 C220 174, 146 184, 108 242 C100 254, 88 248, 88 232 Z" fill="url(#bagShine)"/>
+
+  <!-- Chrome hardware zipper bar -->
+  <rect x="148" y="182" width="104" height="10" rx="5" fill="url(#chrome)" stroke="#525866" stroke-width="1"/>
+  <!-- Small center metal plate -->
+  <rect x="176" y="218" width="48" height="16" rx="8" fill="url(#chrome)" stroke="#525866" stroke-width="1"/>
+  <circle cx="186" cy="226" r="1.8" fill="#525866"/>
+  <circle cx="214" cy="226" r="1.8" fill="#525866"/>
+
+  <!-- Left strap chrome ring (120, 160) -> 30%, 40% -->
+  <circle cx="120" cy="160" r="14" stroke="url(#chrome)" stroke-width="5.5" fill="none"/>
+  <circle cx="120" cy="160" r="14" stroke="#525866" stroke-opacity="0.4" stroke-width="1" fill="none"/>
+
+  <!-- Right strap chrome ring (280, 160) -> 70%, 40% -->
+  <circle cx="280" cy="160" r="14" stroke="url(#chrome)" stroke-width="5.5" fill="none"/>
+  <circle cx="280" cy="160" r="14" stroke="#525866" stroke-opacity="0.4" stroke-width="1" fill="none"/>
+
+  <!-- Front zipper chrome ring (200, 196) -> 50%, 49% -->
+  <circle cx="200" cy="196" r="11" stroke="url(#chrome)" stroke-width="4.5" fill="none"/>
+  <circle cx="200" cy="196" r="11" stroke="#525866" stroke-opacity="0.4" stroke-width="1" fill="none"/>
+</svg>

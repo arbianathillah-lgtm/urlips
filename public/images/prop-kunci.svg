@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="28%" stop-color="#D4D8DF"/>
+      <stop offset="52%" stop-color="#5B616E"/>
+      <stop offset="78%" stop-color="#F3F4F6"/>
+      <stop offset="100%" stop-color="#7B8290"/>
+    </linearGradient>
+    <linearGradient id="fobBody" x1="150" y1="180" x2="260" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D2D33"/>
+      <stop offset="50%" stop-color="#18181B"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <linearGradient id="fobRim" x1="150" y1="170" x2="250" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5E7EB"/>
+      <stop offset="50%" stop-color="#71717A"/>
+      <stop offset="100%" stop-color="#D4D4D8"/>
+    </linearGradient>
+    <filter id="keyShadow" x="80" y="300" width="240" height="70" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <!-- Soft shadow -->
+  <ellipse cx="200" cy="342" rx="82" ry="14" fill="#18181B" fill-opacity="0.12" filter="url(#keyShadow)"/>
+
+  <!-- Metal side key blade (tilted) -->
+  <g transform="rotate(24 200 165)">
+    <path d="M193 160 L207 160 L207 264 L201 274 L193 266 Z" fill="url(#chrome)" stroke="#525866" stroke-width="1.2"/>
+    <path d="M199 172 L199 256" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2"/>
+  </g>
+
+  <!-- Main big chrome split ring -->
+  <circle cx="200" cy="116" r="46" stroke="url(#chrome)" stroke-width="10" fill="none"/>
+  <circle cx="200" cy="116" r="46" stroke="#3F3F46" stroke-opacity="0.35" stroke-width="1.5" fill="none"/>
+
+  <!-- Left loop guide (184, 124) -> 46%, 31% -->
+  <circle cx="184" cy="124" r="6" fill="#E0849E" fill-opacity="0.25"/>
+  <!-- Right loop guide (216, 124) -> 54%, 31% -->
+  <circle cx="216" cy="124" r="6" fill="#E0849E" fill-opacity="0.25"/>
+
+  <!-- Lower connector ring (200, 164) -> 50%, 41% -->
+  <rect x="192" y="154" width="16" height="28" rx="8" stroke="url(#chrome)" stroke-width="5" fill="none"/>
+
+  <!-- Matte black rounded key fob -->
+  <rect x="150" y="180" width="100" height="148" rx="34" fill="url(#fobBody)" stroke="url(#fobRim)" stroke-width="3.5"/>
+  <!-- Inner chrome trim -->
+  <rect x="163" y="195" width="74" height="118" rx="26" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+
+  <!-- Subtle button icons -->
+  <circle cx="200" cy="228" r="18" fill="#27272A" stroke="#52525B" stroke-width="1.5"/>
+  <path d="M193 229 L207 229 M196 229 V224 C196 220, 204 220, 204 224 V229" stroke="#E0849E" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <circle cx="200" cy="276" r="14" fill="#27272A" stroke="#52525B" stroke-width="1.5"/>
+  <circle cx="200" cy="276" r="4" fill="#E4E4E7"/>
+
+  <!-- Gloss streak -->
+  <path d="M168 206 C168 196, 180 190, 200 190 C186 204, 178 232, 176 286 C170 278, 168 260, 168 206 Z" fill="#FFFFFF" fill-opacity="0.09"/>
+</svg>

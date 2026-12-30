@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 300" fill="none">
+  <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#C8CCD4"/>
+      <stop offset="55%" stop-color="#525866"/>
+      <stop offset="82%" stop-color="#F1F3F6"/>
+      <stop offset="100%" stop-color="#7B8290"/>
+    </linearGradient>
+    <linearGradient id="bowPink" x1="20" y1="90" x2="200" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFDCE7"/>
+      <stop offset="45%" stop-color="#E88DA8"/>
+      <stop offset="100%" stop-color="#C85D7E"/>
+    </linearGradient>
+    <linearGradient id="acrylicEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#E0849E" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Jump ring anchored at top center (110, 16) -->
+  <circle cx="110" cy="18" r="13" stroke="url(#chrome)" stroke-width="5.5" fill="none"/>
+  <!-- Chain link -->
+  <rect x="103" y="30" width="14" height="36" rx="7" stroke="url(#chrome)" stroke-width="4.5" fill="none"/>
+  <circle cx="110" cy="74" r="9" stroke="url(#chrome)" stroke-width="4" fill="none"/>
+
+  <!-- Clear acrylic silhouette rim -->
+  <path d="M110 112 C86 78, 22 72, 26 128 C28 164, 72 162, 92 152 L60 248 L88 232 L106 258 L110 176 L114 258 L132 232 L160 248 L128 152 C148 162, 192 164, 194 128 C198 72, 134 78, 110 112 Z" fill="#FFFFFF" fill-opacity="0.88" stroke="url(#acrylicEdge)" stroke-width="3"/>
+
+  <!-- Ribbon tails -->
+  <path d="M100 140 L68 238 L90 224 L106 248 L112 150 Z" fill="url(#bowPink)"/>
+  <path d="M120 140 L152 238 L130 224 L114 248 L108 150 Z" fill="url(#bowPink)"/>
+
+  <!-- Left bow loop -->
+  <path d="M108 134 C84 88, 34 86, 36 128 C38 156, 78 156, 108 140 Z" fill="url(#bowPink)"/>
+  <path d="M98 132 C82 106, 52 104, 52 126 C52 142, 78 144, 98 134 Z" fill="#C45779" fill-opacity="0.35"/>
+
+  <!-- Right bow loop -->
+  <path d="M112 134 C136 88, 186 86, 184 128 C182 156, 142 156, 112 140 Z" fill="url(#bowPink)"/>
+  <path d="M122 132 C138 106, 168 104, 168 126 C168 142, 142 144, 122 134 Z" fill="#C45779" fill-opacity="0.35"/>
+
+  <!-- Center knot -->
+  <rect x="92" y="114" width="36" height="36" rx="14" fill="url(#chrome)" stroke="#71717A" stroke-width="1"/>
+  <ellipse cx="104" cy="126" rx="7" ry="4" fill="#FFFFFF" fill-opacity="0.8" transform="rotate(-24 104 126)"/>
+
+  <!-- Glossy highlights -->
+  <path d="M52 110 C60 98, 76 98, 86 108" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-opacity="0.8"/>
+  <path d="M134 108 C144 98, 160 98, 168 110" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-opacity="0.8"/>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 300" fill="none">
+  <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#C8CCD4"/>
+      <stop offset="55%" stop-color="#525866"/>
+      <stop offset="82%" stop-color="#F1F3F6"/>
+      <stop offset="100%" stop-color="#7B8290"/>
+    </linearGradient>
+    <linearGradient id="jellyHeart" x1="40" y1="90" x2="180" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE6EE"/>
+      <stop offset="45%" stop-color="#F29BB5"/>
+      <stop offset="100%" stop-color="#D95F85"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F3ECEF"/>
+      <stop offset="100%" stop-color="#C4B9BF"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Jump ring anchored at top center (110, 16) -->
+  <circle cx="110" cy="18" r="13" stroke="url(#chrome)" stroke-width="5.5" fill="none"/>
+  <!-- Mini pearl bead chain -->
+  <circle cx="110" cy="39" r="9" fill="url(#pearl)" stroke="#D4D4D8" stroke-width="1"/>
+  <circle cx="110" cy="56" r="9" fill="url(#pearl)" stroke="#D4D4D8" stroke-width="1"/>
+  <circle cx="110" cy="73" r="9" fill="url(#pearl)" stroke="#D4D4D8" stroke-width="1"/>
+
+  <!-- Clear jelly outer rim -->
+  <path d="M110 256 C52 216, 22 178, 22 134 C22 96, 52 72, 82 72 C96 72, 105 80, 110 92 C115 80, 124 72, 138 72 C168 72, 198 96, 198 134 C198 178, 168 216, 110 256 Z" fill="#FFFFFF" fill-opacity="0.72" stroke="#F6C8D6" stroke-width="3"/>
+
+  <!-- Main jelly heart -->
+  <path d="M110 244 C60 208, 34 174, 34 136 C34 106, 58 84, 83 84 C96 84, 105 92, 110 104 C115 92, 124 84, 137 84 C162 84, 186 106, 186 136 C186 174, 160 208, 110 244 Z" fill="url(#jellyHeart)"/>
+
+  <!-- Inner translucent glow -->
+  <path d="M110 226 C72 196, 52 168, 52 138 C52 118, 66 104, 82 104 C94 104, 104 114, 110 124 C116 114, 126 104, 138 104 C154 104, 168 118, 168 138 C168 168, 148 196, 110 226 Z" fill="#FFFFFF" fill-opacity="0.18"/>
+
+  <!-- Glossy jelly shine bubbles -->
+  <ellipse cx="74" cy="126" rx="18" ry="10" fill="#FFFFFF" fill-opacity="0.82" transform="rotate(-38 74 126)"/>
+  <circle cx="92" cy="112" r="5" fill="#FFFFFF" fill-opacity="0.75"/>
+  <circle cx="150" cy="148" r="6" fill="#FFFFFF" fill-opacity="0.38"/>
+</svg>

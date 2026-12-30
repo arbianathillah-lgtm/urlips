@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-pink: #E0849E;
+  --color-brand-pink-dark: #C66481;
+  --color-brand-pink-soft: #FCE4EC;
+  --color-brand-ink: #111114;
+  --color-brand-muted: #5F5F68;
+  --color-brand-surface: #FFFFFF;
+  --color-chrome-light: #F3F4F7;
+  --color-chrome-mid: #B4B8C4;
+  --color-chrome-dark: #585D6A;
+
+  --font-display: var(--font-syne), var(--font-plus-jakarta), sans-serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: #ffffff;
+  color: #111114;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Chrome metallic accent pill / badge */
+.chrome-ring {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #e2e5ec 28%,
+    #8e94a2 52%,
+    #f6f7f9 76%,
+    #adb3c0 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    0 2px 6px rgba(17, 17, 20, 0.12);
+}
+
+/* Subtle pulsing ring for hang points */
+@keyframes hang-pulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.24);
+    opacity: 0.48;
+  }
+}
+
+.hang-pulse-ring {
+  animation: hang-pulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hang-pulse-ring {
+    animation: none;
+  }
+}
