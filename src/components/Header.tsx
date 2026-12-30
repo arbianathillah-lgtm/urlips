@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingBag } from "lucide-react";
 import { brand } from "@/data/store";
 import { useCartStore } from "@/store/cart";
 
@@ -12,46 +11,51 @@ export function Header() {
   const setOpen = useCartStore((state) => state.setOpen);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-zinc-100">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-40 w-full border-b border-[#1F1A2E]/10 bg-[#FFFDF8]/92 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
         <Link
-          href="/"
-          className="inline-flex items-center gap-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E0849E] focus-visible:ring-offset-2"
+          href="#beranda"
+          className="inline-flex items-center gap-2 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D6BFF] rounded-lg"
           aria-label={`Beranda ${brand.nama}`}
         >
           {brand.logo ? (
             <img
               src={brand.logo}
               alt={brand.nama}
-              className="h-8 w-auto object-contain"
+              className="h-9 w-auto object-contain"
             />
           ) : (
-            <span className="font-display text-lg font-extrabold tracking-tight text-[#E0849E] sm:text-xl">
+            <span className="font-display text-2xl font-extrabold tracking-tight text-[#1F1A2E]">
               {brand.nama}
             </span>
           )}
-          <span className="hidden rounded-full chrome-ring px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-zinc-700 sm:inline-block">
-            STUDIO
-          </span>
         </Link>
+
+        <nav
+          aria-label="Navigasi utama"
+          className="hidden items-center gap-7 text-sm font-medium text-[#5C5570] sm:flex"
+        >
+          <a href="#etalase" className="transition hover:text-[#1F1A2E]">
+            Etalase
+          </a>
+          <a href="#katalog" className="transition hover:text-[#1F1A2E]">
+            Katalog
+          </a>
+          <a href="#cara-order" className="transition hover:text-[#1F1A2E]">
+            Cara order
+          </a>
+          <a href="#faq" className="transition hover:text-[#1F1A2E]">
+            FAQ
+          </a>
+        </nav>
 
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label={`Buka keranjang (${totalQty} item)`}
-          className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 py-2 text-xs font-semibold text-[#111114] shadow-xs transition hover:border-[#E0849E] hover:bg-[#FCE4EC]/40 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E0849E] sm:text-sm"
+          className="whitespace-nowrap rounded-full bg-[#1F1A2E] px-4 py-2 text-xs font-bold text-[#FFFDF8] transition hover:bg-[#3D6BFF] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D6BFF] sm:text-sm"
         >
-          <ShoppingBag className="h-4 w-4 text-[#E0849E]" aria-hidden="true" />
-          <span>Keranjang</span>
-          <span
-            className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold tabular-nums transition ${
-              totalQty > 0
-                ? "bg-[#E0849E] text-white"
-                : "bg-zinc-100 text-zinc-500"
-            }`}
-          >
-            {totalQty}
-          </span>
+          Keranjang (<span className="tabular-nums">{totalQty}</span>)
         </button>
       </div>
     </header>

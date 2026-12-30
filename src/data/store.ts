@@ -2,16 +2,18 @@
  * ============================================================
  *  SATU-SATUNYA FILE YANG PERLU DIEDIT PEMILIK TOKO
  * ============================================================
- *  Ganti semua teks placeholder ([NAMA BRAND], harga, stok,
- *  nomor WA, link sosial media, foto, dan titik gantung)
- *  sesuai produk asli kamu.
+ *  Ganti nama brand, nomor WhatsApp, link sosial media, nama,
+ *  harga, stok, deskripsi, dan path foto depan/belakang di sini.
+ *  Taruh semua file gambar produk di folder /public/images/.
  */
 
 export interface BrandInfo {
   nama: string;
-  /** Path ke logo PNG/SVG transparan di folder /public, atau kosongkan untuk teks */
+  /** Path ke logo transparan di /public/images, atau kosongkan "" untuk teks */
   logo?: string;
   tagline: string;
+  /** Deskripsi singkat brand yang tampil di layar pembuka */
+  tentang: string;
   /** Format internasional tanpa "+", contoh: "6281234567890" */
   whatsapp: string;
   instagram: string;
@@ -21,145 +23,88 @@ export interface BrandInfo {
 
 export interface Product {
   id: string;
+  /** Nomor urut edisi singkat untuk label etalase, contoh: "01" */
+  kode: string;
   nama: string;
   /** Harga satuan dalam Rupiah (angka saja, tanpa titik atau "Rp") */
   harga: number;
-  /** Jika 0, produk tampil "Habis" dan tidak bisa dimasukkan keranjang */
+  /** Jika 0, produk tampil "Habis" dan tidak bisa masuk keranjang */
   stok: number;
   deskripsi: string;
   ukuran: string;
   bahan: string;
-  /** 1 sampai 3 foto PNG transparan (path relatif ke folder /public) */
-  foto: string[];
-  /** Warna tema latar studio (format hex) saat keychain ini dipilih */
-  warnaTema: string;
-  /** Set ke false untuk menyembunyikan produk dari toko */
+  /** Foto sisi depan PNG transparan (path relatif ke /public) */
+  foto: string;
+  /** Foto sisi belakang PNG transparan (path relatif ke /public) */
+  fotoBelakang: string;
+  /** Warna latar solid etalase saat produk ini aktif (format hex) */
+  warnaLatar: string;
+  /** Warna teks kontras di atas warnaLatar (format hex) */
+  warnaTeks: string;
+  /** Set false untuk menyembunyikan produk tanpa menghapus datanya */
   aktif: boolean;
-  /** Label singkat opsional di kartu katalog / rak studio */
-  tag?: string;
-}
-
-export interface HangPoint {
-  id: string;
-  /** Posisi horizontal dalam persen (0 - 100) relatif terhadap gambar barang */
-  x: number;
-  /** Posisi vertikal dalam persen (0 - 100) relatif terhadap gambar barang */
-  y: number;
-  /** Label kecil aksesibilitas */
-  label: string;
-}
-
-export interface PropItem {
-  id: "tas" | "kunci-motor" | "lanyard";
-  nama: string;
-  gambar: string;
-  alt: string;
-  /** Rasio lebar:tinggi gambar barang agar posisi titik gantung presisi */
-  aspectRatio: string;
-  /** Daftar 1–3 titik gantung pada barang */
-  titikGantung: HangPoint[];
 }
 
 export const brand: BrandInfo = {
-  nama: "[NAMA BRAND]",
-  logo: "",
-  tagline: "Gantungin dulu, baru checkout.",
+  nama: "urlips",
+  logo: "/images/logo-urlips.png",
+  tagline: "Keychain buat lagu yang lo puter terus.",
+  tentang:
+    "urlips bikin keychain dua sisi yang gampang dibawa ke mana-mana. Setiap edisi punya tampilan depan dan belakang yang bisa langsung lo balik, cek detailnya, lalu order cepat lewat WhatsApp.",
   whatsapp: "6281234567890",
-  instagram: "https://instagram.com/placeholder_brand",
-  tiktok: "https://tiktok.com/@placeholder_brand",
-  shopee: "https://shopee.co.id/placeholder_brand",
+  instagram: "https://instagram.com/placeholder_urlips",
+  tiktok: "https://tiktok.com/@placeholder_urlips",
+  shopee: "https://shopee.co.id/placeholder_urlips",
 };
 
 export const products: Product[] = [
   {
-    id: "kc-pita-chrome",
-    nama: "Pita Chrome Pink",
+    id: "urlips-edisi-01",
+    kode: "01",
+    nama: "Edisi 01",
     harga: 35000,
-    stok: 12,
+    stok: 10,
     deskripsi:
-      "[PLACEHOLDER] Keychain pita akrilik glossy dengan ring chrome tebal. Ringan, tahan gores, cocok buat tas sekolah, tote bag, atau kunci motor.",
-    ukuran: "6 × 5 cm",
-    bahan: "Akrilik bening 3mm + ring alloy chrome",
-    foto: [
-      "/images/keychain-pita.svg",
-      "/images/keychain-pita.svg",
-    ],
-    warnaTema: "#FCE4EC",
+      "Keychain cetak dua sisi dengan nuansa maroon gelap, krem hangat, dan tekstur kertas sobek. Ringan dan kokoh untuk kunci atau tas.",
+    ukuran: "6 × 6 cm",
+    bahan: "Akrilik bening 3mm cetak dua sisi + ring alloy",
+    foto: "/images/keychain-1-front.png",
+    fotoBelakang: "/images/keychain-1-back.png",
+    warnaLatar: "#FF5C8A",
+    warnaTeks: "#1F1A2E",
     aktif: true,
-    tag: "BEST PICK",
   },
   {
-    id: "kc-bintang-silver",
-    nama: "Bintang Silver Melt",
-    harga: 42000,
-    stok: 8,
+    id: "urlips-edisi-02",
+    kode: "02",
+    nama: "Edisi 02",
+    harga: 38000,
+    stok: 6,
     deskripsi:
-      "[PLACEHOLDER] Charm bintang efek liquid chrome yang mengkilap kena cahaya. Pas banget buat digantung bareng charm pink atau dipakai sendirian.",
-    ukuran: "5,5 × 5,5 cm",
-    bahan: "Resin metallic + clasp carabiner chrome",
-    foto: [
-      "/images/keychain-bintang.svg",
-      "/images/keychain-bintang.svg",
-    ],
-    warnaTema: "#EFEFF5",
+      "Keychain dua sisi dengan kontras merah crimson bertekstur, biru slate, dan aksen perkamen di bagian tengah.",
+    ukuran: "6 × 6 cm",
+    bahan: "Akrilik bening 3mm cetak dua sisi + ring alloy",
+    foto: "/images/keychain-2-front.png",
+    fotoBelakang: "/images/keychain-2-back.png",
+    warnaLatar: "#FFD23F",
+    warnaTeks: "#1F1A2E",
     aktif: true,
-    tag: "CHROME",
   },
   {
-    id: "kc-hati-jelly",
-    nama: "Hati Jelly Blush",
-    harga: 39000,
+    id: "urlips-edisi-03",
+    kode: "03",
+    nama: "Edisi 03",
+    harga: 35000,
     stok: 0,
     deskripsi:
-      "[PLACEHOLDER] Keychain bentuk hati transparan warna pink blush dengan manik mutiara mini. Contoh produk stok habis untuk pengujian.",
-    ukuran: "5 × 4,5 cm",
-    bahan: "Akrilik jelly pastel + rantai manik silver",
-    foto: [
-      "/images/keychain-hati.svg",
-      "/images/keychain-hati.svg",
-    ],
-    warnaTema: "#F9E0EA",
+      "Keychain model tiket vintage warna kuning mentega pucat dan aksen terakota. Contoh produk stok habis untuk pengujian.",
+    ukuran: "7 × 4 cm",
+    bahan: "Akrilik bening 3mm cetak dua sisi + ring alloy",
+    foto: "/images/keychain-3-front.png",
+    fotoBelakang: "/images/keychain-3-back.png",
+    warnaLatar: "#3D6BFF",
+    warnaTeks: "#FFFDF8",
     aktif: true,
-    tag: "JELLY",
-  },
-];
-
-export const props: PropItem[] = [
-  {
-    id: "tas",
-    nama: "Tas",
-    gambar: "/images/prop-tas.svg",
-    alt: "Ilustrasi tas pink placeholder untuk mencoba gantung keychain",
-    aspectRatio: "1 / 1",
-    titikGantung: [
-      { id: "tas-kiri", x: 30, y: 40, label: "Ring tali kiri tas" },
-      { id: "tas-kanan", x: 70, y: 40, label: "Ring tali kanan tas" },
-      { id: "tas-tengah", x: 50, y: 49, label: "Pengait resleting depan tas" },
-    ],
-  },
-  {
-    id: "kunci-motor",
-    nama: "Kunci Motor",
-    gambar: "/images/prop-kunci.svg",
-    alt: "Ilustrasi kunci motor placeholder untuk mencoba gantung keychain",
-    aspectRatio: "1 / 1",
-    titikGantung: [
-      { id: "kunci-1", x: 46, y: 31, label: "Ring utama kiri" },
-      { id: "kunci-2", x: 54, y: 31, label: "Ring utama kanan" },
-      { id: "kunci-3", x: 50, y: 41, label: "Ring tengah kunci" },
-    ],
-  },
-  {
-    id: "lanyard",
-    nama: "Lanyard",
-    gambar: "/images/prop-lanyard.svg",
-    alt: "Ilustrasi lanyard placeholder untuk mencoba gantung keychain",
-    aspectRatio: "1 / 1",
-    titikGantung: [
-      { id: "lanyard-1", x: 45, y: 45, label: "Carabiner kiri lanyard" },
-      { id: "lanyard-2", x: 55, y: 45, label: "Carabiner kanan lanyard" },
-      { id: "lanyard-3", x: 50, y: 52, label: "Pengait tengah lanyard" },
-    ],
   },
 ];
 

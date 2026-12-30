@@ -2,15 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowLeft,
-  MessageCircle,
-  Minus,
-  Plus,
-  ShoppingBag,
-  Trash2,
-  X,
-} from "lucide-react";
+import { ArrowLeft, Minus, Plus, Trash2, X } from "lucide-react";
 import { getProductById } from "@/data/store";
 import { formatRupiah } from "@/lib/format";
 import {
@@ -35,7 +27,7 @@ function validateForm(form: CheckoutFormData): FormErrors {
   const errors: FormErrors = {};
 
   if (!form.nama.trim() || form.nama.trim().length < 2) {
-    errors.nama = "Isi nama lengkap minimal 2 huruf ya.";
+    errors.nama = "Isi nama lengkap minimal 2 huruf.";
   }
 
   const digitsHp = form.hp.replace(/[^\d]/g, "");
@@ -138,6 +130,9 @@ export function CartDrawer() {
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
+  const inputBase =
+    "w-full rounded-xl border-2 bg-white px-3.5 py-2.5 text-sm text-[#1F1A2E] placeholder:text-[#5C5570]/60 outline-none transition";
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -155,19 +150,19 @@ export function CartDrawer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpen(false)}
-            className="fixed inset-0 bg-[#111114]/45 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#1F1A2E]/45 backdrop-blur-[2px]"
           />
 
-          {/* Drawer panel */}
+          {/* Drawer */}
           <motion.aside
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+            className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#FFFDF8] text-[#1F1A2E] shadow-2xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-zinc-100 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-[#1F1A2E]/10 px-5 py-4">
               <div className="flex items-center gap-2.5">
                 {step === "checkout" && (
                   <button
@@ -177,13 +172,13 @@ export function CartDrawer() {
                       setWaOpened(false);
                     }}
                     aria-label="Kembali ke keranjang"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 text-[#111114] transition hover:border-[#E0849E] hover:bg-[#FCE4EC]"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#1F1A2E]/15 text-[#1F1A2E] transition hover:border-[#1F1A2E]"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
                 )}
-                <h2 className="font-display text-lg font-extrabold text-[#111114]">
-                  {step === "cart" ? "Keranjang Kamu" : "Data Pengiriman"}
+                <h2 className="font-display text-2xl font-extrabold text-[#1F1A2E]">
+                  {step === "cart" ? "Keranjang" : "Data pengiriman"}
                 </h2>
               </div>
 
@@ -191,64 +186,53 @@ export function CartDrawer() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Tutup keranjang"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 text-[#111114] transition hover:border-[#E0849E] hover:bg-[#FCE4EC]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#1F1A2E]/15 text-[#1F1A2E] transition hover:border-[#1F1A2E]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto px-5 py-4">
+            <div className="flex-1 overflow-y-auto px-5 py-5">
               {detailedItems.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center py-12 text-center">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#FCE4EC]">
-                    <ShoppingBag
-                      className="h-7 w-7 text-[#E0849E]"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <p className="mt-4 font-display text-lg font-bold text-[#111114]">
-                    Keranjang masih kosong
+                  <p className="font-display text-2xl font-extrabold text-[#1F1A2E]">
+                    Keranjang kosong
                   </p>
-                  <p className="mt-1 max-w-xs text-xs text-[#5F5F68]">
-                    Coba gantung keychain di Studio dulu atau langsung pilih
-                    dari katalog cepat.
+                  <p className="mt-2 max-w-xs text-sm text-[#5C5570]">
+                    Pilih edisi keychain dari etalase atau katalog untuk mulai
+                    memesan.
                   </p>
                   <button
                     type="button"
                     onClick={() => setOpen(false)}
-                    className="mt-5 rounded-full bg-[#111114] px-6 py-2.5 text-xs font-bold text-white transition hover:bg-[#E0849E]"
+                    className="mt-6 rounded-full bg-[#FFD23F] px-6 py-2.5 text-sm font-bold text-[#1F1A2E] transition hover:bg-[#FF5C8A] hover:text-[#FFFDF8]"
                   >
-                    Pilih keychain dulu
+                    Lihat koleksi
                   </button>
                 </div>
               ) : step === "cart" ? (
-                <ul className="space-y-3">
+                <ul className="divide-y divide-[#1F1A2E]/10">
                   {detailedItems.map(({ product, qty }) => {
                     const atMax = qty >= product.stok;
                     return (
-                      <li
-                        key={product.id}
-                        className="flex gap-3 rounded-2xl border border-zinc-100 bg-zinc-50/60 p-3"
-                      >
-                        <div
-                          className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl p-2"
-                          style={{ backgroundColor: product.warnaTema }}
-                        >
+                      <li key={product.id} className="flex gap-4 py-4 first:pt-0">
+                        {/* Frameless thumbnail — object-contain + CSS drop-shadow only */}
+                        <div className="flex h-20 w-20 shrink-0 items-center justify-center">
                           <img
-                            src={product.foto[0]}
+                            src={product.foto}
                             alt={product.nama}
-                            className="h-full w-full object-contain"
+                            className="max-h-full max-w-full object-contain drop-shadow-[0_6px_10px_rgba(31,26,46,0.22)]"
                           />
                         </div>
 
                         <div className="flex min-w-0 flex-1 flex-col justify-between">
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
-                              <p className="truncate text-sm font-bold text-[#111114]">
+                              <p className="truncate font-display text-lg font-extrabold leading-tight text-[#1F1A2E]">
                                 {product.nama}
                               </p>
-                              <p className="text-xs font-semibold tabular-nums text-[#5F5F68]">
+                              <p className="mt-0.5 text-xs font-medium tabular-nums text-[#5C5570]">
                                 {formatRupiah(product.harga)} / pcs
                               </p>
                             </div>
@@ -256,20 +240,20 @@ export function CartDrawer() {
                               type="button"
                               onClick={() => removeItem(product.id)}
                               aria-label={`Hapus ${product.nama}`}
-                              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-zinc-400 transition hover:bg-white hover:text-[#C66481]"
+                              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#5C5570] transition hover:bg-[#FF5C8A]/15 hover:text-[#FF5C8A]"
                             >
                               <Trash2 className="h-4 w-4" aria-hidden="true" />
                             </button>
                           </div>
 
-                          <div className="mt-2 flex items-center justify-between gap-2">
-                            <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-1.5 py-0.5">
+                          <div className="mt-2.5 flex items-center justify-between gap-2">
+                            <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#1F1A2E]/15 bg-white px-1.5 py-0.5">
                               <button
                                 type="button"
                                 onClick={() => updateQty(product.id, qty - 1)}
                                 disabled={qty <= 1}
                                 aria-label={`Kurangi jumlah ${product.nama}`}
-                                className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[#111114] transition hover:bg-zinc-100 disabled:opacity-35"
+                                className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[#1F1A2E] transition hover:bg-[#FFD23F] disabled:opacity-35"
                               >
                                 <Minus className="h-3 w-3" aria-hidden="true" />
                               </button>
@@ -281,19 +265,19 @@ export function CartDrawer() {
                                 onClick={() => updateQty(product.id, qty + 1)}
                                 disabled={atMax}
                                 aria-label={`Tambah jumlah ${product.nama}`}
-                                className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[#111114] transition hover:bg-zinc-100 disabled:opacity-35"
+                                className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[#1F1A2E] transition hover:bg-[#FFD23F] disabled:opacity-35"
                               >
                                 <Plus className="h-3 w-3" aria-hidden="true" />
                               </button>
                             </div>
 
-                            <span className="text-sm font-extrabold tabular-nums text-[#111114]">
+                            <span className="text-sm font-bold tabular-nums text-[#1F1A2E]">
                               {formatRupiah(product.harga * qty)}
                             </span>
                           </div>
 
                           {atMax && (
-                            <p className="mt-1 text-[10px] font-semibold text-[#C66481]">
+                            <p className="mt-1.5 text-[11px] font-bold text-[#FF5C8A]">
                               Maksimal stok tersedia ({product.stok} pcs).
                             </p>
                           )}
@@ -309,17 +293,17 @@ export function CartDrawer() {
                   noValidate
                   className="space-y-3.5"
                 >
-                  <div className="rounded-2xl border border-[#E0849E]/30 bg-[#FCE4EC]/35 px-3.5 py-2.5 text-xs leading-relaxed text-[#111114]">
+                  <p className="rounded-xl bg-[#FFD23F]/40 px-3.5 py-2.5 text-xs font-medium leading-relaxed text-[#1F1A2E]">
                     Ongkir dan pembayaran dikonfirmasi lewat WhatsApp. Stok
                     dipastikan oleh admin.
-                  </div>
+                  </p>
 
                   <div>
                     <label
                       htmlFor="co-nama"
-                      className="mb-1 block text-xs font-bold text-[#111114]"
+                      className="mb-1 block text-xs font-bold text-[#1F1A2E]"
                     >
-                      Nama lengkap <span className="text-[#C66481]">*</span>
+                      Nama lengkap
                     </label>
                     <input
                       id="co-nama"
@@ -327,14 +311,14 @@ export function CartDrawer() {
                       value={form.nama}
                       onChange={(e) => handleFieldChange("nama", e.target.value)}
                       placeholder="Contoh: Nabila Putri"
-                      className={`w-full rounded-2xl border px-3.5 py-2.5 text-sm outline-none transition ${
+                      className={`${inputBase} ${
                         errors.nama
-                          ? "border-red-400 bg-red-50/40"
-                          : "border-zinc-200 focus:border-[#E0849E]"
+                          ? "border-[#FF5C8A]"
+                          : "border-[#1F1A2E]/15 focus:border-[#3D6BFF]"
                       }`}
                     />
                     {errors.nama && (
-                      <p className="mt-1 text-[11px] font-semibold text-red-600">
+                      <p className="mt-1 text-[11px] font-bold text-[#FF5C8A]">
                         {errors.nama}
                       </p>
                     )}
@@ -343,10 +327,9 @@ export function CartDrawer() {
                   <div>
                     <label
                       htmlFor="co-hp"
-                      className="mb-1 block text-xs font-bold text-[#111114]"
+                      className="mb-1 block text-xs font-bold text-[#1F1A2E]"
                     >
-                      Nomor HP / WhatsApp{" "}
-                      <span className="text-[#C66481]">*</span>
+                      Nomor HP / WhatsApp
                     </label>
                     <input
                       id="co-hp"
@@ -355,14 +338,14 @@ export function CartDrawer() {
                       value={form.hp}
                       onChange={(e) => handleFieldChange("hp", e.target.value)}
                       placeholder="081234567890"
-                      className={`w-full rounded-2xl border px-3.5 py-2.5 text-sm outline-none transition ${
+                      className={`${inputBase} ${
                         errors.hp
-                          ? "border-red-400 bg-red-50/40"
-                          : "border-zinc-200 focus:border-[#E0849E]"
+                          ? "border-[#FF5C8A]"
+                          : "border-[#1F1A2E]/15 focus:border-[#3D6BFF]"
                       }`}
                     />
                     {errors.hp && (
-                      <p className="mt-1 text-[11px] font-semibold text-red-600">
+                      <p className="mt-1 text-[11px] font-bold text-[#FF5C8A]">
                         {errors.hp}
                       </p>
                     )}
@@ -371,9 +354,9 @@ export function CartDrawer() {
                   <div>
                     <label
                       htmlFor="co-alamat"
-                      className="mb-1 block text-xs font-bold text-[#111114]"
+                      className="mb-1 block text-xs font-bold text-[#1F1A2E]"
                     >
-                      Alamat lengkap <span className="text-[#C66481]">*</span>
+                      Alamat lengkap
                     </label>
                     <textarea
                       id="co-alamat"
@@ -383,14 +366,14 @@ export function CartDrawer() {
                         handleFieldChange("alamat", e.target.value)
                       }
                       placeholder="Nama jalan, nomor rumah, RT/RW, patokan"
-                      className={`w-full resize-none rounded-2xl border px-3.5 py-2.5 text-sm outline-none transition ${
+                      className={`${inputBase} resize-none ${
                         errors.alamat
-                          ? "border-red-400 bg-red-50/40"
-                          : "border-zinc-200 focus:border-[#E0849E]"
+                          ? "border-[#FF5C8A]"
+                          : "border-[#1F1A2E]/15 focus:border-[#3D6BFF]"
                       }`}
                     />
                     {errors.alamat && (
-                      <p className="mt-1 text-[11px] font-semibold text-red-600">
+                      <p className="mt-1 text-[11px] font-bold text-[#FF5C8A]">
                         {errors.alamat}
                       </p>
                     )}
@@ -400,9 +383,9 @@ export function CartDrawer() {
                     <div>
                       <label
                         htmlFor="co-kecamatan"
-                        className="mb-1 block text-xs font-bold text-[#111114]"
+                        className="mb-1 block text-xs font-bold text-[#1F1A2E]"
                       >
-                        Kecamatan <span className="text-[#C66481]">*</span>
+                        Kecamatan
                       </label>
                       <input
                         id="co-kecamatan"
@@ -411,15 +394,15 @@ export function CartDrawer() {
                         onChange={(e) =>
                           handleFieldChange("kecamatan", e.target.value)
                         }
-                        placeholder="Contoh: Kebayoran Baru"
-                        className={`w-full rounded-2xl border px-3.5 py-2.5 text-sm outline-none transition ${
+                        placeholder="Kebayoran Baru"
+                        className={`${inputBase} ${
                           errors.kecamatan
-                            ? "border-red-400 bg-red-50/40"
-                            : "border-zinc-200 focus:border-[#E0849E]"
+                            ? "border-[#FF5C8A]"
+                            : "border-[#1F1A2E]/15 focus:border-[#3D6BFF]"
                         }`}
                       />
                       {errors.kecamatan && (
-                        <p className="mt-1 text-[11px] font-semibold text-red-600">
+                        <p className="mt-1 text-[11px] font-bold text-[#FF5C8A]">
                           {errors.kecamatan}
                         </p>
                       )}
@@ -428,10 +411,9 @@ export function CartDrawer() {
                     <div>
                       <label
                         htmlFor="co-kota"
-                        className="mb-1 block text-xs font-bold text-[#111114]"
+                        className="mb-1 block text-xs font-bold text-[#1F1A2E]"
                       >
-                        Kota / Kabupaten{" "}
-                        <span className="text-[#C66481]">*</span>
+                        Kota / Kabupaten
                       </label>
                       <input
                         id="co-kota"
@@ -440,15 +422,15 @@ export function CartDrawer() {
                         onChange={(e) =>
                           handleFieldChange("kota", e.target.value)
                         }
-                        placeholder="Contoh: Jakarta Selatan"
-                        className={`w-full rounded-2xl border px-3.5 py-2.5 text-sm outline-none transition ${
+                        placeholder="Jakarta Selatan"
+                        className={`${inputBase} ${
                           errors.kota
-                            ? "border-red-400 bg-red-50/40"
-                            : "border-zinc-200 focus:border-[#E0849E]"
+                            ? "border-[#FF5C8A]"
+                            : "border-[#1F1A2E]/15 focus:border-[#3D6BFF]"
                         }`}
                       />
                       {errors.kota && (
-                        <p className="mt-1 text-[11px] font-semibold text-red-600">
+                        <p className="mt-1 text-[11px] font-bold text-[#FF5C8A]">
                           {errors.kota}
                         </p>
                       )}
@@ -458,9 +440,9 @@ export function CartDrawer() {
                   <div>
                     <label
                       htmlFor="co-kodepos"
-                      className="mb-1 block text-xs font-bold text-[#111114]"
+                      className="mb-1 block text-xs font-bold text-[#1F1A2E]"
                     >
-                      Kode pos <span className="text-[#C66481]">*</span>
+                      Kode pos
                     </label>
                     <input
                       id="co-kodepos"
@@ -475,14 +457,14 @@ export function CartDrawer() {
                         )
                       }
                       placeholder="12150"
-                      className={`w-full rounded-2xl border px-3.5 py-2.5 text-sm outline-none transition ${
+                      className={`${inputBase} ${
                         errors.kodePos
-                          ? "border-red-400 bg-red-50/40"
-                          : "border-zinc-200 focus:border-[#E0849E]"
+                          ? "border-[#FF5C8A]"
+                          : "border-[#1F1A2E]/15 focus:border-[#3D6BFF]"
                       }`}
                     />
                     {errors.kodePos && (
-                      <p className="mt-1 text-[11px] font-semibold text-red-600">
+                      <p className="mt-1 text-[11px] font-bold text-[#FF5C8A]">
                         {errors.kodePos}
                       </p>
                     )}
@@ -491,7 +473,7 @@ export function CartDrawer() {
                   <div>
                     <label
                       htmlFor="co-catatan"
-                      className="mb-1 block text-xs font-bold text-[#111114]"
+                      className="mb-1 block text-xs font-bold text-[#1F1A2E]"
                     >
                       Catatan (opsional)
                     </label>
@@ -502,63 +484,62 @@ export function CartDrawer() {
                       onChange={(e) =>
                         handleFieldChange("catatan", e.target.value)
                       }
-                      placeholder="Contoh: bungkus kado / minta foto sebelum kirim"
-                      className="w-full rounded-2xl border border-zinc-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-[#E0849E]"
+                      placeholder="Contoh: bungkus rapi untuk hadiah"
+                      className={`${inputBase} border-[#1F1A2E]/15 focus:border-[#3D6BFF]`}
                     />
                   </div>
 
                   {waOpened && (
                     <p
                       role="status"
-                      className="rounded-2xl bg-zinc-900 px-3.5 py-2.5 text-xs leading-relaxed text-white"
+                      className="rounded-xl bg-[#3D6BFF] px-3.5 py-2.5 text-xs font-medium leading-relaxed text-[#FFFDF8]"
                     >
                       Format pesanan dibuka di WhatsApp. Kirim pesannya ke
-                      admin untuk konfirmasi stok, ongkir, dan pembayaran ya.
+                      admin untuk konfirmasi stok, ongkir, dan pembayaran.
                     </p>
                   )}
 
-                  <p className="text-[11px] leading-relaxed text-[#5F5F68]">
-                    Privasi: data form ini hanya dipakai untuk menyusun pesan
+                  <p className="text-[11px] leading-relaxed text-[#5C5570]">
+                    Privasi: data form hanya digunakan untuk menyusun pesan
                     pesanan WhatsApp dan tidak dikirim ke server lain.
                   </p>
                 </form>
               )}
             </div>
 
-            {/* Footer totals & CTA */}
+            {/* Footer */}
             {detailedItems.length > 0 && (
-              <div className="border-t border-zinc-100 bg-white px-5 py-4">
+              <div className="border-t border-[#1F1A2E]/10 bg-[#FFFDF8] px-5 py-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#5F5F68]">
+                  <span className="text-xs font-medium text-[#5C5570]">
                     Subtotal (belum ongkir)
                   </span>
-                  <span className="font-display text-xl font-extrabold tabular-nums text-[#111114]">
+                  <span className="font-display text-2xl font-extrabold tabular-nums text-[#1F1A2E]">
                     {formatRupiah(subtotal)}
                   </span>
                 </div>
 
                 {step === "cart" ? (
                   <>
-                    <p className="mt-1 text-[11px] text-[#5F5F68]">
+                    <p className="mt-1 text-[11px] text-[#5C5570]">
                       Ongkir dan pembayaran dikonfirmasi lewat WhatsApp. Stok
                       dipastikan oleh admin.
                     </p>
                     <button
                       type="button"
                       onClick={() => setStep("checkout")}
-                      className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#111114] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#E0849E] active:scale-[0.98]"
+                      className="mt-3.5 w-full rounded-full bg-[#1F1A2E] px-5 py-3 text-sm font-bold text-[#FFFDF8] transition hover:bg-[#3D6BFF] active:scale-[0.98]"
                     >
-                      <span>Lanjut checkout WhatsApp</span>
+                      Lanjut checkout WhatsApp
                     </button>
                   </>
                 ) : (
                   <button
                     type="submit"
                     form="wa-checkout-form"
-                    className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#E0849E] px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#C66481] active:scale-[0.98]"
+                    className="mt-3.5 w-full rounded-full bg-[#FF5C8A] px-5 py-3 text-sm font-bold text-[#FFFDF8] transition hover:bg-[#1F1A2E] active:scale-[0.98]"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    <span>Kirim pesanan lewat WhatsApp</span>
+                    Kirim pesanan lewat WhatsApp
                   </button>
                 )}
               </div>

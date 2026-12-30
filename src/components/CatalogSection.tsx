@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Eye, Plus, ShoppingBag } from "lucide-react";
 import { getActiveProducts, type Product } from "@/data/store";
 import { formatRupiah } from "@/lib/format";
 import { useCartStore } from "@/store/cart";
@@ -26,10 +25,10 @@ export function CatalogSection({ onSelectDetail }: CatalogSectionProps) {
           : `${product.nama} ditambahkan ke keranjang.`
       );
       window.setTimeout(() => setAddedId(null), 1500);
-      window.setTimeout(() => setFeedback(null), 2600);
+      window.setTimeout(() => setFeedback(null), 2400);
     } else {
       setFeedback(`Stok ${product.nama} di keranjang sudah maksimal.`);
-      window.setTimeout(() => setFeedback(null), 2600);
+      window.setTimeout(() => setFeedback(null), 2400);
     }
   };
 
@@ -37,151 +36,120 @@ export function CatalogSection({ onSelectDetail }: CatalogSectionProps) {
     <section
       id="katalog"
       aria-labelledby="katalog-heading"
-      className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20"
+      className="bg-[#FFFDF8] text-[#1F1A2E]"
     >
-      <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
-        <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCE4EC] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#C66481]">
-            <ShoppingBag className="h-3 w-3" aria-hidden="true" />
-            <span>Katalog Cepat</span>
-          </span>
-          <h2
-            id="katalog-heading"
-            className="mt-3 font-display text-2xl font-extrabold tracking-tight text-[#111114] sm:text-4xl"
-          >
-            Langsung pilih, tanpa ribet
-          </h2>
-          <p className="mt-1.5 max-w-xl text-sm text-[#5F5F68] sm:text-base">
-            Sudah tahu mau yang mana? Langsung cek detail atau tambah ke
-            keranjang di bawah ini.
-          </p>
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8 sm:py-20">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-sm font-bold text-[#3D6BFF]">Katalog</p>
+            <h2
+              id="katalog-heading"
+              className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[#1F1A2E] sm:text-4xl"
+            >
+              Semua edisi
+            </h2>
+          </div>
+
+          {feedback ? (
+            <p
+              role="status"
+              aria-live="polite"
+              className="rounded-full bg-[#FFD23F] px-4 py-1.5 text-xs font-bold text-[#1F1A2E]"
+            >
+              {feedback}
+            </p>
+          ) : (
+            <p className="text-sm font-medium text-[#5C5570]">
+              {products.length} edisi tersedia
+            </p>
+          )}
         </div>
 
-        {feedback && (
-          <p
-            role="status"
-            aria-live="polite"
-            className="rounded-full bg-[#111114] px-4 py-2 text-xs font-semibold text-white shadow-sm"
-          >
-            {feedback}
-          </p>
-        )}
-      </div>
+        <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((product) => {
+            const outOfStock = product.stok <= 0;
+            const justAdded = addedId === product.id;
 
-      <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {products.map((product) => {
-          const outOfStock = product.stok <= 0;
-          const justAdded = addedId === product.id;
-
-          return (
-            <article
-              key={product.id}
-              className="group flex flex-col overflow-hidden rounded-[2rem] border border-zinc-100 bg-white shadow-[0_14px_34px_-22px_rgba(17,17,20,0.16)] transition hover:-translate-y-0.5 hover:border-[#E0849E]/45"
-            >
-              {/* Product visual box */}
-              <div
-                className="relative flex aspect-[4/3] items-center justify-center p-6 transition-colors"
-                style={{ backgroundColor: product.warnaTema }}
+            return (
+              <article
+                key={product.id}
+                className="group flex flex-col"
               >
-                {product.tag && (
-                  <span className="absolute left-4 top-4 rounded-full chrome-ring px-3 py-1 text-[10px] font-bold tracking-wider text-zinc-800">
-                    {product.tag}
-                  </span>
-                )}
-
-                <span
-                  className={`absolute right-4 top-4 rounded-full px-3 py-1 text-[11px] font-bold ${
-                    outOfStock
-                      ? "bg-[#111114] text-white"
-                      : "bg-white/90 text-[#111114] shadow-xs"
-                  }`}
-                >
-                  {outOfStock ? "Habis" : `Stok ${product.stok}`}
-                </span>
-
+                {/* Frameless product photo — object-contain + CSS drop-shadow only */}
                 <button
                   type="button"
                   onClick={() => onSelectDetail(product)}
                   aria-label={`Lihat detail ${product.nama}`}
-                  className="flex h-full w-full cursor-pointer items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E0849E] rounded-2xl"
+                  className="flex aspect-square w-full cursor-pointer items-center justify-center p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D6BFF]"
                 >
                   <img
-                    src={product.foto[0]}
+                    src={product.foto}
                     alt={product.nama}
                     loading="lazy"
-                    className={`h-44 w-auto object-contain drop-shadow-[0_16px_22px_rgba(17,17,20,0.14)] transition-transform duration-300 group-hover:scale-105 ${
-                      outOfStock ? "opacity-65 grayscale-[20%]" : ""
+                    className={`max-h-full max-w-full object-contain drop-shadow-[0_18px_22px_rgba(31,26,46,0.22)] transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-[1.03] ${
+                      outOfStock ? "opacity-60" : ""
                     }`}
                   />
                 </button>
-              </div>
 
-              {/* Card info */}
-              <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-display text-lg font-extrabold leading-snug text-[#111114]">
-                    {product.nama}
-                  </h3>
-                  <p className="shrink-0 font-display text-lg font-extrabold tabular-nums text-[#E0849E]">
-                    {formatRupiah(product.harga)}
+                {/* Info */}
+                <div className="mt-4 flex flex-1 flex-col border-t border-[#1F1A2E]/10 pt-4">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="font-display text-2xl font-extrabold text-[#1F1A2E]">
+                      {product.nama}
+                    </h3>
+                    <p className="shrink-0 text-base font-bold tabular-nums text-[#1F1A2E]">
+                      {formatRupiah(product.harga)}
+                    </p>
+                  </div>
+
+                  <p className="mt-1 text-xs font-bold text-[#FF5C8A]">
+                    {outOfStock ? "Habis" : `Stok ${product.stok}`}
                   </p>
-                </div>
 
-                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#5F5F68] sm:text-sm">
-                  {product.deskripsi}
-                </p>
+                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#5C5570]">
+                    {product.deskripsi}
+                  </p>
 
-                <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-medium text-[#5F5F68]">
-                  <span className="rounded-full bg-zinc-50 px-2.5 py-1 border border-zinc-100">
-                    {product.ukuran}
-                  </span>
-                  <span className="rounded-full bg-zinc-50 px-2.5 py-1 border border-zinc-100">
-                    {product.bahan}
-                  </span>
-                </div>
+                  <div className="mt-2.5 flex flex-wrap gap-x-2.5 gap-y-1 text-xs text-[#5C5570]">
+                    <span>{product.ukuran}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{product.bahan}</span>
+                  </div>
 
-                {/* Actions */}
-                <div className="mt-5 flex items-center gap-2.5 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => onSelectDetail(product)}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-zinc-200 bg-white px-4 py-2.5 text-xs font-bold text-[#111114] transition hover:border-[#E0849E] hover:bg-[#FCE4EC]/40 active:scale-[0.98] sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E0849E]"
-                  >
-                    <Eye className="h-3.5 w-3.5 text-[#C66481]" aria-hidden="true" />
-                    <span>Detail</span>
-                  </button>
+                  <div className="mt-5 flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => onSelectDetail(product)}
+                      className="flex-1 rounded-full border-2 border-[#1F1A2E]/20 bg-transparent px-4 py-2.5 text-sm font-bold text-[#1F1A2E] transition hover:border-[#1F1A2E] active:scale-[0.98]"
+                    >
+                      Detail
+                    </button>
 
-                  <button
-                    type="button"
-                    disabled={outOfStock}
-                    onClick={() => handleQuickAdd(product)}
-                    className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold transition sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E0849E] ${
-                      outOfStock
-                        ? "cursor-not-allowed bg-zinc-100 text-zinc-400"
+                    <button
+                      type="button"
+                      disabled={outOfStock}
+                      onClick={() => handleQuickAdd(product)}
+                      className={`flex-1 rounded-full px-4 py-2.5 text-sm font-bold transition ${
+                        outOfStock
+                          ? "cursor-not-allowed bg-[#1F1A2E]/10 text-[#1F1A2E]/40"
+                          : justAdded
+                          ? "bg-[#FFD23F] text-[#1F1A2E]"
+                          : "bg-[#1F1A2E] text-[#FFFDF8] hover:bg-[#3D6BFF] active:scale-[0.98]"
+                      }`}
+                    >
+                      {outOfStock
+                        ? "Habis"
                         : justAdded
-                        ? "bg-[#E0849E] text-white"
-                        : "bg-[#111114] text-white hover:bg-[#E0849E] active:scale-[0.98]"
-                    }`}
-                  >
-                    {outOfStock ? (
-                      <span>Habis</span>
-                    ) : justAdded ? (
-                      <>
-                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Ditambah</span>
-                      </>
-                    ) : (
-                      <>
-                        <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Tambah</span>
-                      </>
-                    )}
-                  </button>
+                        ? "Ditambah"
+                        : "Tambah"}
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </article>
-          );
-        })}
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
