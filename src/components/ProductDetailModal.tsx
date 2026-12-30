@@ -80,7 +80,7 @@ export function ProductDetailModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#1F1A2E]/50 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#4A1218]/50 backdrop-blur-[2px]"
           />
 
           {/* Bottom sheet (mobile) / Modal (desktop) */}
@@ -89,11 +89,11 @@ export function ProductDetailModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 36, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-[#FFFDF8] text-[#1F1A2E] shadow-2xl sm:rounded-3xl"
+            className="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-[#F8EFD9] text-[#4A1218] shadow-2xl sm:rounded-3xl"
           >
             {/* Mobile grab bar */}
             <div className="flex justify-center pt-2.5 sm:hidden">
-              <span className="h-1.5 w-12 rounded-full bg-[#1F1A2E]/15" />
+              <span className="h-1.5 w-12 rounded-full bg-[#4A1218]/20" />
             </div>
 
             {/* Close button */}
@@ -101,14 +101,14 @@ export function ProductDetailModal({
               type="button"
               onClick={onClose}
               aria-label="Tutup"
-              className="absolute right-4 top-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#1F1A2E]/15 bg-[#FFFDF8] text-[#1F1A2E] transition hover:border-[#1F1A2E]"
+              className="absolute right-4 top-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#4A1218]/20 bg-[#F8EFD9] text-[#4A1218] transition hover:border-[#661B22]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
 
             <div className="overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2">
-                {/* Frameless gallery with object-contain + drop-shadow */}
+                {/* Frameless gallery */}
                 <div className="relative flex flex-col items-center justify-center p-6 sm:p-8">
                   <div className="relative flex h-60 w-full items-center justify-center sm:h-72">
                     <motion.img
@@ -131,7 +131,7 @@ export function ProductDetailModal({
                           );
                         }
                       }}
-                      className="max-h-full max-w-full cursor-grab select-none object-contain drop-shadow-[0_18px_24px_rgba(31,26,46,0.28)] active:cursor-grabbing"
+                      className="max-h-full max-w-full cursor-grab select-none object-contain drop-shadow-[0_18px_24px_rgba(74,18,24,0.28)] active:cursor-grabbing"
                     />
 
                     <button
@@ -142,7 +142,7 @@ export function ProductDetailModal({
                         )
                       }
                       aria-label="Sisi sebelumnya"
-                      className="absolute left-0 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#1F1A2E]/20 bg-[#FFFDF8] text-[#1F1A2E] transition hover:border-[#1F1A2E]"
+                      className="absolute left-0 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#4A1218]/25 bg-[#F8EFD9] text-[#4A1218] transition hover:border-[#661B22]"
                     >
                       <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -152,7 +152,7 @@ export function ProductDetailModal({
                         setActiveIndex((i) => (i + 1) % photos.length)
                       }
                       aria-label="Sisi berikutnya"
-                      className="absolute right-0 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#1F1A2E]/20 bg-[#FFFDF8] text-[#1F1A2E] transition hover:border-[#1F1A2E]"
+                      className="absolute right-0 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#4A1218]/25 bg-[#F8EFD9] text-[#4A1218] transition hover:border-[#661B22]"
                     >
                       <ChevronRight className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -165,10 +165,10 @@ export function ProductDetailModal({
                         key={photo.label}
                         type="button"
                         onClick={() => setActiveIndex(idx)}
-                        className={`rounded-full px-3.5 py-1 text-xs font-bold transition ${
+                        className={`rounded-full px-3.5 py-1 text-xs font-semibold transition ${
                           idx === activeIndex
-                            ? "bg-[#1F1A2E] text-[#FFFDF8]"
-                            : "border-2 border-[#1F1A2E]/15 text-[#5C5570] hover:border-[#1F1A2E]"
+                            ? "bg-[#661B22] text-[#F8EFD9]"
+                            : "border border-[#4A1218]/20 text-[#764046] hover:border-[#661B22]"
                         }`}
                       >
                         {photo.label}
@@ -179,41 +179,43 @@ export function ProductDetailModal({
 
                 {/* Details */}
                 <div className="flex flex-col p-5 sm:p-6">
-                  <div className="flex items-center gap-2 text-xs font-bold">
-                    <span className="text-[#3D6BFF]">Edisi {product.kode}</span>
-                    <span aria-hidden="true" className="text-[#5C5570]">
-                      ·
-                    </span>
-                    <span className="text-[#FF5C8A]">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#661B22]">
+                    <span>Edisi {product.kode}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>
                       {outOfStock ? "Habis" : `Stok ${product.stok}`}
                     </span>
                   </div>
 
                   <h2
                     id="detail-modal-title"
-                    className="mt-1.5 font-display text-3xl font-extrabold leading-tight text-[#1F1A2E]"
+                    className="mt-1.5 font-display text-3xl font-bold leading-tight text-[#4A1218]"
                   >
                     {product.nama}
                   </h2>
 
-                  <p className="mt-1 text-xl font-bold tabular-nums text-[#1F1A2E]">
+                  <p className="mt-1 text-xl font-bold tabular-nums text-[#4A1218]">
                     {formatRupiah(product.harga)}
                   </p>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[#5C5570]">
+                  <p className="mt-2 font-hand text-xl font-semibold text-[#661B22]">
+                    {product.mood}
+                  </p>
+
+                  <p className="mt-2 text-sm leading-relaxed text-[#764046]">
                     {product.deskripsi}
                   </p>
 
-                  <dl className="mt-4 space-y-2 border-y border-[#1F1A2E]/12 py-3 text-xs">
+                  <dl className="mt-4 space-y-2 border-y border-[#4A1218]/15 py-3 text-xs">
                     <div className="flex justify-between gap-4">
-                      <dt className="text-[#5C5570]">Ukuran</dt>
-                      <dd className="text-right font-bold text-[#1F1A2E]">
+                      <dt className="text-[#764046]">Ukuran</dt>
+                      <dd className="text-right font-semibold text-[#4A1218]">
                         {product.ukuran}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-4">
-                      <dt className="text-[#5C5570]">Bahan</dt>
-                      <dd className="text-right font-bold text-[#1F1A2E]">
+                      <dt className="text-[#764046]">Bahan</dt>
+                      <dd className="text-right font-semibold text-[#4A1218]">
                         {product.bahan}
                       </dd>
                     </div>
@@ -222,16 +224,16 @@ export function ProductDetailModal({
                   {/* Quantity selector */}
                   {!outOfStock && (
                     <div className="mt-4 flex items-center justify-between">
-                      <span className="text-xs font-bold text-[#1F1A2E]">
+                      <span className="text-xs font-semibold text-[#4A1218]">
                         Jumlah
                       </span>
-                      <div className="inline-flex items-center gap-3 rounded-full border-2 border-[#1F1A2E]/15 bg-[#FFFDF8] px-2 py-1">
+                      <div className="inline-flex items-center gap-3 rounded-full border border-[#4A1218]/20 bg-[#F8EFD9] px-2 py-1">
                         <button
                           type="button"
                           onClick={() => setQty((q) => Math.max(1, q - 1))}
                           disabled={qty <= 1}
                           aria-label="Kurangi jumlah"
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#1F1A2E] transition hover:bg-[#FFD23F] disabled:opacity-35"
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#4A1218] transition hover:bg-[#661B22]/10 disabled:opacity-35"
                         >
                           <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -245,7 +247,7 @@ export function ProductDetailModal({
                           }
                           disabled={qty >= product.stok}
                           aria-label="Tambah jumlah"
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#1F1A2E] transition hover:bg-[#FFD23F] disabled:opacity-35"
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#4A1218] transition hover:bg-[#661B22]/10 disabled:opacity-35"
                         >
                           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -256,7 +258,7 @@ export function ProductDetailModal({
                   {notice && (
                     <p
                       role="status"
-                      className="mt-3 rounded-xl bg-[#FFD23F] px-3.5 py-2 text-xs font-bold text-[#1F1A2E]"
+                      className="mt-3 rounded-xl bg-[#661B22]/10 px-3.5 py-2 text-xs font-semibold text-[#4A1218]"
                     >
                       {notice}
                     </p>
@@ -266,10 +268,10 @@ export function ProductDetailModal({
                     type="button"
                     disabled={outOfStock}
                     onClick={handleAdd}
-                    className={`mt-5 w-full rounded-full px-5 py-3 text-sm font-bold transition ${
+                    className={`mt-5 w-full rounded-full px-5 py-3 text-sm font-semibold transition ${
                       outOfStock
-                        ? "cursor-not-allowed bg-[#1F1A2E]/10 text-[#1F1A2E]/40"
-                        : "bg-[#1F1A2E] text-[#FFFDF8] hover:bg-[#FF5C8A] active:scale-[0.98]"
+                        ? "cursor-not-allowed bg-[#4A1218]/10 text-[#4A1218]/40"
+                        : "bg-[#661B22] text-[#F8EFD9] hover:bg-[#4A1218] active:scale-[0.98]"
                     }`}
                   >
                     {outOfStock ? "Stok habis" : "Tambah ke keranjang"}

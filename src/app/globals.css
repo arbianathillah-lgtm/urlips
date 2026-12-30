@@ -1,15 +1,14 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg-base: #FFFDF8;
-  --color-ink: #1F1A2E;
-  --color-ink-muted: #5C5570;
-  --color-accent-pink: #FF5C8A;
-  --color-accent-blue: #3D6BFF;
-  --color-accent-yellow: #FFD23F;
+  --color-maroon: #661B22;
+  --color-ink: #4A1218;
+  --color-cream: #F8EFD9;
+  --color-ink-muted: #764046;
 
-  --font-display: var(--font-bricolage), system-ui, sans-serif;
-  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-figtree), system-ui, -apple-system, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
 }
 
 :root {
@@ -22,11 +21,15 @@ html {
 
 html,
 body {
-  background-color: #FFFDF8;
-  color: #1F1A2E;
+  background-color: #F8EFD9;
+  color: #4A1218;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-variation-settings: "SOFT" 100;
 }
 
 /* 3D Flip helpers */
@@ -57,6 +60,48 @@ body {
   transform: rotateY(180deg);
 }
 
+/* Gentle swaying chains in Hero */
+@keyframes hero-sway {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+.hero-sway-a {
+  transform-origin: 50% 0%;
+  animation: hero-sway 5.2s ease-in-out infinite;
+}
+
+.hero-sway-b {
+  transform-origin: 50% 0%;
+  animation: hero-sway 6.1s ease-in-out infinite -1.8s;
+}
+
+.hero-sway-c {
+  transform-origin: 50% 0%;
+  animation: hero-sway 4.7s ease-in-out infinite -0.9s;
+}
+
+/* Slow marquee word behind Showcase keychain */
+@keyframes urlips-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.urlips-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: urlips-marquee 28s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -64,5 +109,11 @@ body {
   .tilt-surface,
   .flip-card {
     transition: none;
+  }
+  .hero-sway-a,
+  .hero-sway-b,
+  .hero-sway-c,
+  .urlips-marquee-track {
+    animation: none;
   }
 }

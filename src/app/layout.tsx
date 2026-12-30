@@ -1,19 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
+import { Caveat, Figtree, Fraunces } from "next/font/google";
 import { brand } from "@/data/store";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["700", "800"],
-  variable: "--font-bricolage",
+  axes: ["SOFT"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const figtree = Figtree({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-dm-sans",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-figtree",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-caveat",
   display: "swap",
 });
 
@@ -28,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${brand.nama}`,
+    title: brand.nama,
     description: brand.tagline,
   },
 };
@@ -36,7 +43,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#FF5C8A",
+  themeColor: "#661B22",
 };
 
 export default function RootLayout({
@@ -47,9 +54,9 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${bricolage.variable} ${dmSans.variable}`}
+      className={`${fraunces.variable} ${figtree.variable} ${caveat.variable}`}
     >
-      <body className="font-sans bg-[#FFFDF8] text-[#1F1A2E] antialiased min-h-screen overflow-x-hidden">
+      <body className="font-sans bg-[#F8EFD9] text-[#4A1218] antialiased min-h-screen overflow-x-hidden">
         {children}
       </body>
     </html>

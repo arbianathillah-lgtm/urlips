@@ -127,7 +127,7 @@ export function Showcase({ onSelectDetail }: ShowcaseProps) {
     setTilt({ rx: 0, ry: 0 });
   };
 
-  // Horizontal swipe (allows vertical page scroll smoothly via touch-pan-y)
+  // Horizontal swipe (touch-pan-y prevents vertical page scroll conflict)
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
     pointerStartRef.current = { x: e.clientX, y: e.clientY, active: true };
@@ -156,20 +156,13 @@ export function Showcase({ onSelectDetail }: ShowcaseProps) {
 
   if (!activeProduct) {
     return (
-      <section className="mx-auto max-w-4xl px-6 py-24 text-center text-sm text-[#5C5570]">
+      <section className="mx-auto max-w-4xl px-6 py-24 text-center text-sm text-[#4A1218]/75">
         Belum ada produk aktif di <code>src/data/store.ts</code>.
       </section>
     );
   }
 
   const outOfStock = activeProduct.stok <= 0;
-  const ink = activeProduct.warnaTeks;
-  const isLightInk = ink.toUpperCase() === "#FFFDF8" || ink.toUpperCase() === "#FFFFFF";
-  const borderColor = isLightInk ? "rgba(255,253,248,0.42)" : "rgba(31,26,46,0.28)";
-  const mutedInk = isLightInk ? "rgba(255,253,248,0.82)" : "rgba(31,26,46,0.75)";
-  const subtleBg = isLightInk ? "rgba(255,253,248,0.14)" : "rgba(31,26,46,0.08)";
-  const primaryBg = isLightInk ? "#FFFDF8" : "#1F1A2E";
-  const primaryText = isLightInk ? "#1F1A2E" : "#FFFDF8";
   const totalLabel = String(products.length).padStart(2, "0");
 
   return (
@@ -179,162 +172,195 @@ export function Showcase({ onSelectDetail }: ShowcaseProps) {
         aria-label="Etalase keychain"
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="relative flex min-h-[calc(100svh-4rem)] w-full flex-col items-center justify-center overflow-hidden px-4 pb-12 pt-10 transition-colors duration-500 ease-out sm:px-8 sm:pb-14 sm:pt-12"
-        style={{
-          backgroundColor: activeProduct.warnaLatar,
-          color: ink,
-        }}
+        className="relative flex min-h-[calc(100svh-4rem)] w-full flex-col items-center justify-center overflow-hidden px-4 pb-12 pt-10 text-[#4A1218] sm:px-8 sm:pb-14 sm:pt-12"
       >
-        <div className="relative z-10 flex w-full max-w-4xl flex-col items-center">
-          {/* Edition counter (no wide-tracked uppercase) */}
-          <p
-            className="mb-5 text-sm font-bold tabular-nums"
-            style={{ color: mutedInk }}
-          >
+        {/* Cross-fading gradient background layers per product */}
+        {products.map((product, idx) => (
+          <div
+            key={product.id}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 transition-opacity duration-700 ease-out"
+            style={{
+              opacity: idx === activeIndex ? 1 : 0,
+              background: `linear-gradient(135deg, ${product.gradasi[0]} 0%, ${product.gradasi[1]} 52%, ${product.gradasi[2]} 100%)`,
+            }}
+          />
+        ))}
+
+        {/* Giant translucent white "urlips" marquee drifting slowly behind keychain */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-1/2 z-[1] -translate-y-1/2 overflow-hidden select-none"
+        >
+          <div className="urlips-marquee-track">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <span
+                key={i}
+                className="font-display pr-12 text-[28vw] font-bold leading-none text-white/35 sm:pr-20 sm:text-[18rem]"
+              >
+                urlips
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative z-10 flex w-full max-w-5xl flex-col items-center">
+          {/* Edition counter */}
+          <p className="mb-4 text-sm font-semibold text-[#4A1218]/75 tabular-nums">
             {activeProduct.kode} / {totalLabel}
           </p>
 
-          {/* Centerpiece row: prev arrow, frameless 3D keychain stage, next arrow */}
-          <div className="flex w-full items-center justify-between gap-2 sm:justify-center sm:gap-12">
-            <button
-              type="button"
-              onClick={() => changeProduct(-1)}
-              aria-label="Produk sebelumnya"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-              style={{
-                borderColor,
-                backgroundColor: subtleBg,
-                color: ink,
-              }}
-            >
-              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-            </button>
+          {/* Mobile mood text (Caveat) shown ABOVE keychain */}
+          <p className="mb-4 text-center font-hand text-2xl font-semibold leading-snug text-[#4A1218] lg:hidden">
+            {activeProduct.mood}
+          </p>
 
-            <div
-              ref={stageRef}
-              onPointerDown={handlePointerDown}
-              onPointerUp={handlePointerUp}
-              onPointerCancel={() => {
-                pointerStartRef.current.active = false;
-              }}
-              className="perspective-stage flex touch-pan-y flex-col items-center select-none"
-            >
-              {/* Cursor tilt layer */}
-              <div
-                className="tilt-surface"
-                style={{
-                  transform: shouldReduceMotion
-                    ? "none"
-                    : `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-                }}
+          {/* Main row: left mood (desktop) + arrows + 3D keychain */}
+          <div className="grid w-full grid-cols-1 items-center lg:grid-cols-[1fr_auto_1fr] lg:gap-8">
+            {/* Desktop mood phrase (Caveat) on LEFT of keychain */}
+            <div className="hidden lg:flex lg:justify-end lg:pr-2">
+              <motion.p
+                key={`mood-${activeProduct.id}`}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+                className="max-w-[240px] text-right font-hand text-4xl font-semibold leading-[1.15] text-[#4A1218]"
               >
-                {/* Swing transition on product change */}
-                <motion.div
-                  key={activeProduct.id}
-                  initial={
-                    shouldReduceMotion
-                      ? { opacity: 0 }
-                      : {
-                          opacity: 0.4,
-                          rotate: direction * 9,
-                          x: direction * 24,
-                          scale: 0.96,
-                        }
-                  }
-                  animate={
-                    shouldReduceMotion
-                      ? { opacity: 1 }
-                      : {
-                          opacity: 1,
-                          rotate: [direction * 9, direction * -5, direction * 2, 0],
-                          x: 0,
-                          scale: 1,
-                        }
-                  }
-                  transition={{
-                    duration: shouldReduceMotion ? 0.2 : 0.72,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  style={{ transformOrigin: "50% 0%" }}
-                  className="flex flex-col items-center"
-                >
-                  {/* 3D flip button — NO box, NO border, NO bg, NO rounded corners */}
-                  <button
-                    type="button"
-                    onClick={handleCardClick}
-                    aria-pressed={isFlipped}
-                    aria-label={`${activeProduct.nama}, tampilkan sisi ${
-                      isFlipped ? "depan" : "belakang"
-                    }`}
-                    className={`flip-card relative block w-[240px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F1A2E] sm:w-[330px] ${
-                      isFlipped ? "is-flipped" : ""
-                    }`}
-                  >
-                    {/* Front face: flow-relative image so ring hugs exact top edge of design */}
-                    <div className="flip-face relative flex w-full flex-col items-center">
-                      {/* Metal keyring anchored flush on top edge */}
-                      <div
-                        aria-hidden="true"
-                        className="relative z-10 -mb-2 flex flex-col items-center"
-                      >
-                        <div className="h-7 w-7 rounded-full border-[3.5px] border-[#E5E7EB] shadow-[inset_0_1px_2px_rgba(31,26,46,0.35)] drop-shadow-[0_3px_4px_rgba(31,26,46,0.28)]" />
-                        <div className="-mt-0.5 h-3 w-[3px] rounded-full bg-[#D1D5DB] drop-shadow-[0_2px_2px_rgba(31,26,46,0.25)]" />
-                      </div>
-                      <img
-                        src={activeProduct.foto}
-                        alt={`${activeProduct.nama} sisi depan`}
-                        draggable={false}
-                        className="max-h-[280px] w-full select-none object-contain drop-shadow-[0_22px_26px_rgba(31,26,46,0.32)] sm:max-h-[340px]"
-                      />
-                    </div>
-
-                    {/* Back face: absolutely overlaid centered with matching keyring */}
-                    <div className="flip-face flip-back absolute inset-0 flex w-full flex-col items-center justify-center">
-                      <div
-                        aria-hidden="true"
-                        className="relative z-10 -mb-2 flex flex-col items-center"
-                      >
-                        <div className="h-7 w-7 rounded-full border-[3.5px] border-[#E5E7EB] shadow-[inset_0_1px_2px_rgba(31,26,46,0.35)] drop-shadow-[0_3px_4px_rgba(31,26,46,0.28)]" />
-                        <div className="-mt-0.5 h-3 w-[3px] rounded-full bg-[#D1D5DB] drop-shadow-[0_2px_2px_rgba(31,26,46,0.25)]" />
-                      </div>
-                      <img
-                        src={activeProduct.fotoBelakang}
-                        alt={`${activeProduct.nama} sisi belakang`}
-                        draggable={false}
-                        className="max-h-[280px] w-full select-none object-contain drop-shadow-[0_22px_26px_rgba(31,26,46,0.32)] sm:max-h-[340px]"
-                      />
-                    </div>
-                  </button>
-                </motion.div>
-              </div>
+                {activeProduct.mood}
+              </motion.p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => changeProduct(1)}
-              aria-label="Produk berikutnya"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-              style={{
-                borderColor,
-                backgroundColor: subtleBg,
-                color: ink,
-              }}
-            >
-              <ChevronRight className="h-5 w-5" aria-hidden="true" />
-            </button>
+            {/* Arrows + Keychain Centerpiece */}
+            <div className="flex w-full items-center justify-between gap-2 sm:justify-center sm:gap-10">
+              <button
+                type="button"
+                onClick={() => changeProduct(-1)}
+                aria-label="Produk sebelumnya"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#4A1218]/25 bg-[#F8EFD9]/55 text-[#4A1218] backdrop-blur-xs transition hover:bg-[#F8EFD9] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A1218]"
+              >
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+
+              <div
+                ref={stageRef}
+                onPointerDown={handlePointerDown}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={() => {
+                  pointerStartRef.current.active = false;
+                }}
+                className="perspective-stage flex touch-pan-y flex-col items-center select-none"
+              >
+                {/* Cursor tilt layer */}
+                <div
+                  className="tilt-surface"
+                  style={{
+                    transform: shouldReduceMotion
+                      ? "none"
+                      : `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                  }}
+                >
+                  {/* Swing transition on product switch */}
+                  <motion.div
+                    key={activeProduct.id}
+                    initial={
+                      shouldReduceMotion
+                        ? { opacity: 0 }
+                        : {
+                            opacity: 0.45,
+                            rotate: direction * 9,
+                            x: direction * 22,
+                            scale: 0.96,
+                          }
+                    }
+                    animate={
+                      shouldReduceMotion
+                        ? { opacity: 1 }
+                        : {
+                            opacity: 1,
+                            rotate: [direction * 9, direction * -5, direction * 2, 0],
+                            x: 0,
+                            scale: 1,
+                          }
+                    }
+                    transition={{
+                      duration: shouldReduceMotion ? 0.2 : 0.72,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    style={{ transformOrigin: "50% 0%" }}
+                    className="flex flex-col items-center"
+                  >
+                    {/* Frameless 3D flip button */}
+                    <button
+                      type="button"
+                      onClick={handleCardClick}
+                      aria-pressed={isFlipped}
+                      aria-label={`${activeProduct.nama}, tampilkan sisi ${
+                        isFlipped ? "depan" : "belakang"
+                      }`}
+                      className={`flip-card relative block w-[235px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A1218] sm:w-[320px] ${
+                        isFlipped ? "is-flipped" : ""
+                      }`}
+                    >
+                      {/* Front face */}
+                      <div className="flip-face relative flex w-full flex-col items-center">
+                        <div
+                          aria-hidden="true"
+                          className="relative z-10 -mb-2 flex flex-col items-center"
+                        >
+                          <div className="h-7 w-7 rounded-full border-[3.5px] border-[#F8EFD9] drop-shadow-[0_3px_4px_rgba(74,18,24,0.3)]" />
+                          <div className="-mt-0.5 h-3 w-[3px] rounded-full bg-[#F8EFD9] drop-shadow-[0_2px_2px_rgba(74,18,24,0.25)]" />
+                        </div>
+                        <img
+                          src={activeProduct.foto}
+                          alt={`${activeProduct.nama} sisi depan`}
+                          draggable={false}
+                          className="max-h-[280px] w-full select-none object-contain drop-shadow-[0_22px_26px_rgba(74,18,24,0.32)] sm:max-h-[340px]"
+                        />
+                      </div>
+
+                      {/* Back face */}
+                      <div className="flip-face flip-back absolute inset-0 flex w-full flex-col items-center justify-center">
+                        <div
+                          aria-hidden="true"
+                          className="relative z-10 -mb-2 flex flex-col items-center"
+                        >
+                          <div className="h-7 w-7 rounded-full border-[3.5px] border-[#F8EFD9] drop-shadow-[0_3px_4px_rgba(74,18,24,0.3)]" />
+                          <div className="-mt-0.5 h-3 w-[3px] rounded-full bg-[#F8EFD9] drop-shadow-[0_2px_2px_rgba(74,18,24,0.25)]" />
+                        </div>
+                        <img
+                          src={activeProduct.fotoBelakang}
+                          alt={`${activeProduct.nama} sisi belakang`}
+                          draggable={false}
+                          className="max-h-[280px] w-full select-none object-contain drop-shadow-[0_22px_26px_rgba(74,18,24,0.32)] sm:max-h-[340px]"
+                        />
+                      </div>
+                    </button>
+                  </motion.div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => changeProduct(1)}
+                aria-label="Produk berikutnya"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#4A1218]/25 bg-[#F8EFD9]/55 text-[#4A1218] backdrop-blur-xs transition hover:bg-[#F8EFD9] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A1218]"
+              >
+                <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Balance column on desktop */}
+            <div className="hidden lg:block" aria-hidden="true" />
           </div>
 
           {/* Product meta */}
-          <div className="mt-8 max-w-md text-center">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
+          <div className="mt-7 max-w-md text-center">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[#4A1218] sm:text-5xl">
               {activeProduct.nama}
             </h2>
 
-            <div
-              className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm font-medium"
-              style={{ color: mutedInk }}
-            >
-              <span className="font-bold tabular-nums" style={{ color: ink }}>
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm font-medium text-[#4A1218]/80">
+              <span className="font-bold text-[#4A1218] tabular-nums">
                 {formatRupiah(activeProduct.harga)}
               </span>
               <span aria-hidden="true">·</span>
@@ -345,7 +371,7 @@ export function Showcase({ onSelectDetail }: ShowcaseProps) {
               <span>{isFlipped ? "Sisi belakang" : "Sisi depan"}</span>
             </div>
 
-            <p className="mt-2 text-xs font-medium" style={{ color: mutedInk }}>
+            <p className="mt-2 text-xs text-[#4A1218]/70">
               Geser atau tekan panah untuk ganti edisi · Tap desain untuk balik
             </p>
           </div>
@@ -355,12 +381,7 @@ export function Showcase({ onSelectDetail }: ShowcaseProps) {
             <button
               type="button"
               onClick={handleToggleFlip}
-              className="inline-flex items-center gap-1.5 rounded-full border-2 px-5 py-2.5 text-sm font-bold transition active:scale-[0.98]"
-              style={{
-                borderColor,
-                backgroundColor: subtleBg,
-                color: ink,
-              }}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#4A1218]/25 bg-[#F8EFD9]/65 px-5 py-2.5 text-sm font-semibold text-[#4A1218] backdrop-blur-xs transition hover:bg-[#F8EFD9] active:scale-[0.98]"
             >
               <RotateCw className="h-4 w-4" aria-hidden="true" />
               <span>Balik sisi</span>
@@ -369,12 +390,7 @@ export function Showcase({ onSelectDetail }: ShowcaseProps) {
             <button
               type="button"
               onClick={() => onSelectDetail(activeProduct)}
-              className="rounded-full border-2 px-5 py-2.5 text-sm font-bold transition active:scale-[0.98]"
-              style={{
-                borderColor,
-                backgroundColor: subtleBg,
-                color: ink,
-              }}
+              className="rounded-full border border-[#4A1218]/25 bg-[#F8EFD9]/65 px-5 py-2.5 text-sm font-semibold text-[#4A1218] backdrop-blur-xs transition hover:bg-[#F8EFD9] active:scale-[0.98]"
             >
               Detail
             </button>
@@ -383,11 +399,7 @@ export function Showcase({ onSelectDetail }: ShowcaseProps) {
               type="button"
               disabled={outOfStock}
               onClick={handleAddToCart}
-              className="rounded-full px-6 py-2.5 text-sm font-bold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
-              style={{
-                backgroundColor: primaryBg,
-                color: primaryText,
-              }}
+              className="rounded-full bg-[#661B22] px-6 py-2.5 text-sm font-semibold text-[#F8EFD9] shadow-sm transition hover:bg-[#4A1218] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
             >
               {outOfStock ? "Stok habis" : "Tambah ke keranjang"}
             </button>
@@ -399,8 +411,7 @@ export function Showcase({ onSelectDetail }: ShowcaseProps) {
               <p
                 role="status"
                 aria-live="polite"
-                className="text-xs font-bold"
-                style={{ color: ink }}
+                className="text-xs font-semibold text-[#4A1218]"
               >
                 {feedback}
               </p>
@@ -423,12 +434,9 @@ export function Showcase({ onSelectDetail }: ShowcaseProps) {
                   aria-selected={isActive}
                   aria-label={`Tampilkan ${item.nama}`}
                   onClick={() => goToIndex(idx)}
-                  className="h-2 rounded-full transition-all duration-300"
-                  style={{
-                    width: isActive ? 28 : 8,
-                    backgroundColor: ink,
-                    opacity: isActive ? 1 : 0.3,
-                  }}
+                  className={`h-2 rounded-full bg-[#4A1218] transition-all duration-300 ${
+                    isActive ? "w-7 opacity-100" : "w-2 opacity-30 hover:opacity-60"
+                  }`}
                 />
               );
             })}

@@ -3,13 +3,13 @@
  *  SATU-SATUNYA FILE YANG PERLU DIEDIT PEMILIK TOKO
  * ============================================================
  *  Ganti nama brand, nomor WhatsApp, link sosial media, nama,
- *  harga, stok, deskripsi, dan path foto depan/belakang di sini.
+ *  harga, stok, deskripsi, gradasi, mood, dan path foto di sini.
  *  Taruh semua file gambar produk di folder /public/images/.
  */
 
 export interface BrandInfo {
   nama: string;
-  /** Path ke logo transparan di /public/images, atau kosongkan "" untuk teks */
+  /** Path ke logo krem transparan di /public/images untuk latar maroon */
   logo?: string;
   tagline: string;
   /** Deskripsi singkat brand yang tampil di layar pembuka */
@@ -37,17 +37,17 @@ export interface Product {
   foto: string;
   /** Foto sisi belakang PNG transparan (path relatif ke /public) */
   fotoBelakang: string;
-  /** Warna latar solid etalase saat produk ini aktif (format hex) */
-  warnaLatar: string;
-  /** Warna teks kontras di atas warnaLatar (format hex) */
-  warnaTeks: string;
+  /** 3 warna hex untuk latar gradasi etalase yang melebur saat diganti */
+  gradasi: [string, string, string];
+  /** Kalimat mood tulisan tangan (font Caveat) di etalase */
+  mood: string;
   /** Set false untuk menyembunyikan produk tanpa menghapus datanya */
   aktif: boolean;
 }
 
 export const brand: BrandInfo = {
   nama: "urlips",
-  logo: "/images/logo-urlips.png",
+  logo: "/images/logo-urlips-cream.png",
   tagline: "Keychain buat lagu yang lo puter terus.",
   tentang:
     "urlips bikin keychain dua sisi yang gampang dibawa ke mana-mana. Setiap edisi punya tampilan depan dan belakang yang bisa langsung lo balik, cek detailnya, lalu order cepat lewat WhatsApp.",
@@ -70,8 +70,8 @@ export const products: Product[] = [
     bahan: "Akrilik bening 3mm cetak dua sisi + ring alloy",
     foto: "/images/keychain-1-front.png",
     fotoBelakang: "/images/keychain-1-back.png",
-    warnaLatar: "#FF5C8A",
-    warnaTeks: "#1F1A2E",
+    gradasi: ["#C3B1E1", "#F4A08C", "#FFC98B"],
+    mood: "buat yang kepisah kota",
     aktif: true,
   },
   {
@@ -86,8 +86,8 @@ export const products: Product[] = [
     bahan: "Akrilik bening 3mm cetak dua sisi + ring alloy",
     foto: "/images/keychain-2-front.png",
     fotoBelakang: "/images/keychain-2-back.png",
-    warnaLatar: "#FFD23F",
-    warnaTeks: "#1F1A2E",
+    gradasi: ["#F09A9A", "#F6D9D0", "#9FC2E3"],
+    mood: "buat yang masih pengen papasan",
     aktif: true,
   },
   {
@@ -102,8 +102,8 @@ export const products: Product[] = [
     bahan: "Akrilik bening 3mm cetak dua sisi + ring alloy",
     foto: "/images/keychain-3-front.png",
     fotoBelakang: "/images/keychain-3-back.png",
-    warnaLatar: "#3D6BFF",
-    warnaTeks: "#FFFDF8",
+    gradasi: ["#FCEBB6", "#F2C14E", "#E99A6C"],
+    mood: "buat yang akhirnya berani nyoba",
     aktif: true,
   },
 ];

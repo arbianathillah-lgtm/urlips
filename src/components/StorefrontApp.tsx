@@ -14,13 +14,16 @@ export function StorefrontApp() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   return (
-    <div className="min-h-screen bg-[#FFFDF8] text-[#1F1A2E]">
+    <div className="min-h-screen bg-[#F8EFD9] text-[#4A1218]">
       <Header />
       <main>
         <Hero />
-        <Showcase onSelectDetail={setSelectedProduct} />
-        <CatalogSection onSelectDetail={setSelectedProduct} />
-        <InfoSections />
+        {/* On desktop, content slides up to cover sticky maroon Hero */}
+        <div className="relative z-20">
+          <Showcase onSelectDetail={setSelectedProduct} />
+          <CatalogSection onSelectDetail={setSelectedProduct} />
+          <InfoSections />
+        </div>
       </main>
 
       <ProductDetailModal
